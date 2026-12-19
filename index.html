@@ -3,528 +3,392 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why Do Mirrors Flip Left & Right (Not Up & Down)?</title>
+  <title>mirror brain</title>
   <style>
     :root {
-      --bg: #fff8e7;
+      --paper: #fff7e4;
       --card: #ffffff;
-      --ink: #16161a;
-      --blue: #2563eb;
-      --pink: #ff2e88;
-      --yellow: #ffd60a;
-      --green: #16a34a;
-      --cyan: #06b6d4;
-      --shadow: 5px 5px 0px #16161a;
+      --ink: #141418;
+      --cobalt: #1d4ed8;
+      --rose: #ff2a85;
+      --sun: #ffcf00;
+      --mint: #00b894;
+      --sky: #e0f2fe;
+      --hard: 5px 5px 0 #141418;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      padding: 24px 16px 64px;
-      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(#16161a14 1.2px, transparent 1.2px);
-      background-size: 20px 20px;
+      padding: 22px 14px 80px;
+      font-family: "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", sans-serif;
+      background: var(--paper);
+      background-image: linear-gradient(to right, #1414180d 1px, transparent 1px), linear-gradient(to bottom, #1414180d 1px, transparent 1px);
+      background-size: 28px 28px;
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.45;
     }
-
-    .wrap {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    header {
-      background: var(--yellow);
+    .page { max-width: 860px; margin: 0 auto; }
+    .hero {
+      background: var(--sun);
       border: 3px solid var(--ink);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--hard);
+      transform: rotate(-0.6deg);
       margin-bottom: 24px;
     }
-
-    .badge {
-      display: inline-block;
-      background: var(--pink);
-      color: #fff;
-      font-weight: 800;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      line-height: 1.1;
-    }
-
-    h2 {
-      margin: 0 0 8px;
-      font-size: 1.35rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      background: var(--blue);
-      color: #fff;
-      border: 2px solid var(--ink);
-      border-radius: 50%;
-      font-size: 0.95rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .card {
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.75rem, 4.4vw, 2.55rem); letter-spacing: -0.02em; }
+    .hero p { margin: 0; font-size: 1.04rem; }
+    .panel {
       background: var(--card);
       border: 3px solid var(--ink);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--hard);
       margin-bottom: 22px;
     }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 14px 0;
+    .panel:nth-of-type(even) { transform: rotate(0.35deg); }
+    .panel:nth-of-type(odd) { transform: rotate(-0.35deg); }
+    .top-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .panel h2 { margin: 0 0 6px; font-size: 1.32rem; }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: var(--sky);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 10px;
     }
-
+    .controls { display: flex; flex-wrap: wrap; gap: 9px; margin: 12px 0; align-items: center; }
     button {
       font-family: inherit;
-      font-weight: 800;
-      font-size: 0.95rem;
-      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 8px 13px;
       border: 2.5px solid var(--ink);
-      border-radius: 10px;
+      border-radius: 11px;
       background: #fff;
       color: var(--ink);
-      box-shadow: 3px 3px 0px var(--ink);
-      cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-
-    button:hover {
-      background: var(--yellow);
-    }
-
-    button:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--ink);
-    }
-
-    button.active {
-      background: var(--pink);
-      color: #fff;
-    }
-
-    button.blue {
-      background: var(--blue);
-      color: #fff;
-    }
-
-    button.blue:hover {
-      background: #1d4ed8;
-    }
-
-    .stage-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    @media (max-width: 620px) {
-      .stage-grid { grid-template-columns: 1fr; }
-    }
-
-    .box {
-      border: 2.5px dashed var(--ink);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-      background: #fafaf9;
-    }
-
-    .box.mirror {
-      background: #ecfeff;
-      border-style: solid;
-      border-color: var(--blue);
-    }
-
-    .label {
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #444;
-      margin-bottom: 6px;
-    }
-
-    .big-arrow {
-      font-size: 3.4rem;
-      font-weight: 900;
-      line-height: 1.1;
-      display: inline-block;
-      transition: transform 0.25s ease;
-      user-select: none;
-    }
-
-    .coords {
-      font-family: "Courier New", monospace;
-      font-size: 0.9rem;
-      background: #16161a;
-      color: #a3e635;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin-top: 10px;
-      display: inline-block;
-    }
-
-    .slider-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 12px 0;
-    }
-
-    input[type="range"] {
-      flex: 1;
-      min-width: 180px;
-      accent-color: var(--pink);
+      box-shadow: 3px 3px 0 var(--ink);
       cursor: pointer;
     }
-
+    button:hover { background: var(--sun); }
+    button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    button.on { background: var(--rose); color: #fff; }
     input[type="text"] {
       font-family: inherit;
-      font-size: 1.1rem;
-      font-weight: 800;
+      font-size: 1rem;
+      font-weight: 900;
       padding: 8px 12px;
       border: 2.5px solid var(--ink);
-      border-radius: 10px;
-      width: 220px;
-      max-width: 100%;
+      border-radius: 11px;
+      width: 210px;
     }
-
-    .text-display {
-      font-size: 2.6rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      padding: 18px;
-      border: 2.5px solid var(--ink);
-      border-radius: 12px;
-      background: #fff;
-      display: inline-block;
-      min-width: 220px;
-      transition: transform 0.3s ease;
-    }
-
-    .note {
-      background: #fef08a;
-      border-left: 5px solid var(--ink);
-      padding: 10px 14px;
-      border-radius: 6px;
-      margin-top: 12px;
-      font-size: 0.95rem;
-    }
-
-    svg.ray-box {
-      width: 100%;
-      height: auto;
-      border: 2.5px solid var(--ink);
-      border-radius: 12px;
-      background: #f0f9ff;
-      display: block;
-    }
-
-    .quiz-q {
-      border: 2px solid var(--ink);
-      border-radius: 12px;
+    input[type="range"] { flex: 1; min-width: 150px; accent-color: var(--cobalt); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .two, .three { grid-template-columns: 1fr; } }
+    .slot {
+      border: 2.5px dashed var(--ink);
+      border-radius: 14px;
       padding: 14px;
-      margin-bottom: 12px;
+      text-align: center;
       background: #fafafa;
     }
-
-    .quiz-feedback {
-      font-weight: 800;
+    .slot.glass { border-style: solid; border-color: var(--cobalt); background: #eef6ff; }
+    .glyph { font-size: 3.1rem; font-weight: 900; display: inline-block; transition: transform 0.2s; }
+    .readout {
       margin-top: 8px;
-      font-size: 0.95rem;
+      display: inline-block;
+      background: var(--ink);
+      color: #7ef9a8;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 8px;
     }
-
-    .ok { color: var(--green); }
-    .no { color: var(--pink); }
-
-    footer {
+    .shirt {
+      display: inline-block;
+      font-size: 2.4rem;
+      font-weight: 900;
+      padding: 14px 22px;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      background: #fff;
+      min-width: 210px;
+      transition: transform 0.22s;
+    }
+    canvas.board {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      background: #f4fbff;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas.board:active { cursor: grabbing; }
+    .pick-card {
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
       text-align: center;
-      font-size: 0.9rem;
-      color: #444;
-      margin-top: 24px;
+      background: #fffdf7;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
     }
+    .pick-card:hover { background: #fff3b0; }
+    .pick-card.good { background: #bbf7d0; }
+    .pick-card.bad { background: #fecdd3; }
+    .sticky {
+      margin-top: 12px;
+      padding: 10px 13px;
+      background: #fff08a;
+      border-left: 5px solid var(--ink);
+      border-radius: 6px;
+      font-size: 0.93rem;
+    }
+    .score { font-weight: 900; color: var(--cobalt); }
+    .foot { text-align: center; margin-top: 28px; font-size: 0.9rem; opacity: 0.75; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="badge">Physics Explorable • ~5 min</div>
-      <h1>Why do mirrors flip left &amp; right, but NOT up &amp; down?</h1>
-      <p style="margin:0; font-size:1.05rem;">
-        Spoiler: <b>they don't.</b> Mirrors actually flip <b>front-to-back (depth)</b>.
-        Play with the 4 quick experiments below and watch your brain get exposed.
-      </p>
+  <div class="page">
+    <header class="hero">
+      <h1>why mirrors flip left &amp; right (except they don't)</h1>
+      <p>mess with the axes, drag light rays, beat the mirror clock, and catch fake reflections.</p>
     </header>
 
-    <!-- 1. THE ARROW LAB -->
-    <section class="card">
-      <h2><span class="step-num">1</span> The Axis Tester</h2>
-      <p style="margin:0;">
-        Point an arrow at a mirror. Try flipping it along each axis to see what a real mirror actually does.
-      </p>
-      <div class="btn-row">
-        <button id="modeReal" class="active">Real Mirror (Z / Front-to-Back)</button>
-        <button id="modeX">Flip Left ↔ Right (X)</button>
-        <button id="modeY">Flip Up ↕ Down (Y)</button>
-        <button id="modeReset">Reset</button>
+    <section class="panel">
+      <div class="top-bar"><h2>1. axis flipper</h2><span class="tag">depth vs spin</span></div>
+      <p>point an L-shaped thing at glass. see what actually flips.</p>
+      <div class="controls">
+        <button id="axZ" class="on">real mirror (Z)</button>
+        <button id="axX">side spin (X)</button>
+        <button id="axY">handstand (Y)</button>
+        <button id="ax0">no flip</button>
       </div>
-      <div class="stage-grid">
-        <div class="box">
-          <div class="label">You (Real World)</div>
-          <div id="objArrow" class="big-arrow">R ↗</div>
-          <div class="coords" id="objCoord">X: right | Y: up | Z: toward mirror</div>
-        </div>
-        <div class="box mirror">
-          <div class="label">Mirror Reflection</div>
-          <div id="mirArrow" class="big-arrow" style="transform: scaleX(-1);">R ↗</div>
-          <div class="coords" id="mirCoord">X: right | Y: up | Z: AWAY from mirror</div>
-        </div>
+      <div class="two">
+        <div class="slot"><div class="glyph">L↑</div><br><div class="readout">x:+ y:+ z:in</div></div>
+        <div class="slot glass"><div id="axMir" class="glyph" style="transform:scaleX(-1)">L↑</div><br><div id="axOut" class="readout">x:+ y:+ z:out</div></div>
       </div>
-      <div class="note" id="axisExplain">
-        <b>Whoa:</b> In a real mirror, the arrow pointing <b>UP</b> still points <b>UP</b>.
-        The arrow pointing <b>RIGHT</b> still points <b>RIGHT</b>. Only the arrow pointing
-        <b>INTO</b> the mirror flips to point <b>OUT</b> at you!
+      <div id="axNote" class="sticky">top stays top. right stays right. only distance from the glass swaps.</div>
+    </section>
+
+    <section class="panel">
+      <div class="top-bar"><h2>2. hoodie / sign check</h2><span class="tag">type anything</span></div>
+      <div class="controls">
+        <input id="signIn" type="text" value="YOYO" maxlength="12" />
+        <button id="sNorm">normal</button>
+        <button id="sMir" class="on">mirror</button>
+        <button id="sUp">upside down</button>
+      </div>
+      <div style="text-align:center;padding:8px 0"><div id="signOut" class="shirt" style="transform:scaleX(-1)">YOYO</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="top-bar"><h2>3. drag the laser &amp; bend the glass</h2><span class="tag">pointer lab</span></div>
+      <div class="controls">
+        <label for="tilt">tilt</label>
+        <input id="tilt" type="range" min="-28" max="28" value="0" />
+        <span id="tiltTxt" class="score">0°</span>
+        <button id="tiltReset">reset</button>
+      </div>
+      <canvas id="rayBoard" class="board" width="800" height="300"></canvas>
+    </section>
+
+    <section class="panel">
+      <div class="top-bar"><h2>4. mirror clock game</h2><span id="streak" class="score">streak: 0</span></div>
+      <div class="controls">
+        <label for="hr">hr</label><input id="hr" type="range" min="1" max="12" value="4" style="max-width:120px" />
+        <label for="mn">min</label><input id="mn" type="range" min="0" max="55" step="5" value="20" style="max-width:140px" />
+        <span id="clkTxt" class="score">4:20</span>
+        <button id="clkCheck">check guess</button>
+        <input id="clkGuess" type="text" placeholder="e.g. 7:40" style="width:120px" />
+      </div>
+      <div class="two">
+        <div class="slot"><canvas id="clkA" width="190" height="190"></canvas></div>
+        <div class="slot glass"><canvas id="clkB" width="190" height="190"></canvas><div id="clkMsg" class="sticky" style="display:none"></div></div>
       </div>
     </section>
 
-    <!-- 2. THE TEXT TEST -->
-    <section class="card">
-      <h2><span class="step-num">2</span> The T-Shirt / Text Test</h2>
-      <p style="margin:0;">
-        Type your name or a word (like <b>HELLO</b> or <b>MIRROR</b>), then pick how you look at it.
-      </p>
-      <div class="slider-wrap">
-        <input type="text" id="wordInput" value="MIRROR" maxlength="12" aria-label="Word to reflect" />
-        <button id="txtNormal">Normal</button>
-        <button id="txtMirror" class="active">In a Mirror</button>
-        <button id="txtFlipY">If flipped Up/Down</button>
+    <section class="panel">
+      <div class="top-bar"><h2>5. corner reflector</h2><span class="tag">2 bounces</span></div>
+      <div class="controls">
+        <button id="c1" class="on">1 mirror</button>
+        <button id="c2">90° corner</button>
       </div>
-      <div style="text-align:center; padding: 14px 0;">
-        <div id="wordOut" class="text-display" style="transform: scaleX(-1);">MIRROR</div>
-      </div>
-      <div class="note">
-        <b>Why does your shirt look backwards?</b> Because to read your shirt, you don't stand behind it —
-        you <b>turn it around left-to-right</b> to face the mirror! If you flipped your shirt
-        <em>top-over-bottom</em> instead, the mirror would look upside down instead of backwards!
-      </div>
+      <canvas id="cornerBoard" class="board" width="800" height="220"></canvas>
     </section>
 
-    <!-- 3. RAY DIAGRAM SANDBOX -->
-    <section class="card">
-      <h2><span class="step-num">3</span> Drag the Flashlight (Light Rays)</h2>
-      <p style="margin:0;">
-        Move the glowing dot up and down. Light bounces off the flat mirror at the exact same angle it hits
-        (<b>Law of Reflection</b>). Your eye traces the rays straight back behind the glass — forming a
-        <b>virtual image</b> at the exact same height!
-      </p>
-      <div class="slider-wrap">
-        <label for="raySlider"><b>Object Height:</b></label>
-        <input type="range" id="raySlider" min="35" max="155" value="80" />
-        <span id="rayReadout" style="font-weight:800;">80 px</span>
-      </div>
-      <svg class="ray-box" viewBox="0 0 600 220" aria-label="Interactive ray reflection diagram">
-        <!-- Floor / guide -->
-        <line x1="20" y1="200" x2="580" y2="200" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
-        <!-- Mirror surface -->
-        <line x1="300" y1="16" x2="300" y2="204" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
-        <text x="300" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">MIRROR</text>
-        <!-- Real object -->
-        <circle id="realDot" cx="150" cy="80" r="10" fill="#ff2e88" stroke="#16161a" stroke-width="2.5"/>
-        <text id="realLbl" x="150" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#16161a">YOU</text>
-        <!-- Virtual image -->
-        <circle id="virtDot" cx="450" cy="80" r="10" fill="none" stroke="#ff2e88" stroke-width="2.5" stroke-dasharray="4 3"/>
-        <text id="virtLbl" x="450" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">IMAGE</text>
-        <!-- Incident ray -->
-        <line id="rayIn" x1="150" y1="80" x2="300" y2="120" stroke="#f59e0b" stroke-width="3"/>
-        <!-- Reflected ray to eye -->
-        <line id="rayOut" x1="300" y1="120" x2="110" y2="170" stroke="#16a34a" stroke-width="3"/>
-        <!-- Virtual ray behind mirror -->
-        <line id="rayVirt" x1="300" y1="120" x2="450" y2="80" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
-        <!-- Normal line -->
-        <line x1="260" y1="120" x2="340" y2="120" stroke="#16161a" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <!-- Eye -->
-        <text x="86" y="175" font-size="22">👁️</text>
-      </svg>
+    <section class="panel">
+      <div class="top-bar"><h2>6. spot the fake reflection</h2><span id="roundLbl" class="tag">round 1/3</span></div>
+      <p>which one is <b>impossible</b> in a flat mirror?</p>
+      <div id="rounds" class="three"></div>
+      <div id="roundMsg" class="sticky" style="display:none"></div>
     </section>
 
-    <!-- 4. MINI QUIZ -->
-    <section class="card">
-      <h2><span class="step-num">4</span> Quick Check (Don't overthink it)</h2>
-
-      <div class="quiz-q">
-        <b>1. Which axis does a flat mirror actually invert?</b>
-        <div class="btn-row">
-          <button onclick="checkQuiz(1, false, this)">Left-to-Right (X)</button>
-          <button onclick="checkQuiz(1, false, this)">Up-to-Down (Y)</button>
-          <button onclick="checkQuiz(1, true, this)">Front-to-Back (Z / depth)</button>
-        </div>
-        <div class="quiz-feedback" id="qf1"></div>
-      </div>
-
-      <div class="quiz-q">
-        <b>2. If you raise your RIGHT hand in front of a mirror, which side of the mirror image moves?</b>
-        <div class="btn-row">
-          <button onclick="checkQuiz(2, true, this)">The exact same side (your right)</button>
-          <button onclick="checkQuiz(2, false, this)">The opposite side across the glass</button>
-        </div>
-        <div class="quiz-feedback" id="qf2"></div>
-      </div>
-
-      <div class="quiz-q">
-        <b>3. Why do people THINK mirrors flip left and right?</b>
-        <div class="btn-row">
-          <button onclick="checkQuiz(3, false, this)">Mirrors bend gravity sideways</button>
-          <button onclick="checkQuiz(3, true, this)">Our brain mentally spins around horizontally to face ourselves</button>
-        </div>
-        <div class="quiz-feedback" id="qf3"></div>
-      </div>
-    </section>
-
-    <footer>
-      Built with plain HTML, CSS &amp; JS for the Hack Club Explorables Challenge • No frameworks needed!
-    </footer>
+    <div class="foot">samar • mirror-explorable</div>
   </div>
 
   <script>
-    // 1. Axis Tester
-    const mirArrow = document.getElementById('mirArrow');
-    const mirCoord = document.getElementById('mirCoord');
-    const axisExplain = document.getElementById('axisExplain');
-    const axisBtns = ['modeReal', 'modeX', 'modeY', 'modeReset'];
+    const q = id => document.getElementById(id);
+    const groupOn = (ids, active) => ids.forEach(i => q(i).classList.toggle('on', i === active));
 
-    function setActive(list, id) {
-      list.forEach(b => document.getElementById(b).classList.remove('active'));
-      if (id) document.getElementById(id).classList.add('active');
-    }
-
-    document.getElementById('modeReal').onclick = () => {
-      setActive(axisBtns, 'modeReal');
-      mirArrow.style.transform = 'scaleX(-1)';
-      mirCoord.textContent = 'X: right | Y: up | Z: AWAY from mirror';
-      axisExplain.innerHTML = '<b>Real Mirror (Z-axis flip):</b> Up stays up, right stays right, and only <b>depth (front-to-back)</b> reverses.';
+    const axIds = ['axZ', 'axX', 'axY', 'ax0'];
+    const axMap = {
+      axZ: ['scaleX(-1)', 'x:+ y:+ z:out', 'top stays top. right stays right. only distance from the glass swaps.'],
+      axX: ['scaleX(-1) rotate(14deg)', 'x:flip y:+ z:in', 'what your brain imagines when you walk behind the glass and turn.'],
+      axY: ['scaleY(-1)', 'x:+ y:flip z:in', 'requires doing a handstand. flat glass does not do this.'],
+      ax0: ['none', 'x:+ y:+ z:in', 'raw object, no reflection.']
     };
-    document.getElementById('modeX').onclick = () => {
-      setActive(axisBtns, 'modeX');
-      mirArrow.style.transform = 'scaleX(-1) rotate(10deg)';
-      mirCoord.textContent = 'X: FLIPPED | Y: up | Z: normal';
-      axisExplain.innerHTML = '<b>Mental Flip (X-axis):</b> This is what happens when you imagine standing behind the glass and turning sideways to face yourself.';
-    };
-    document.getElementById('modeY').onclick = () => {
-      setActive(axisBtns, 'modeY');
-      mirArrow.style.transform = 'scaleY(-1)';
-      mirCoord.textContent = 'X: right | Y: FLIPPED | Z: normal';
-      axisExplain.innerHTML = '<b>Vertical Flip (Y-axis):</b> Imagine standing on your head to face yourself! Mirrors do NOT do this because light bounces straight back at your height.';
-    };
-    document.getElementById('modeReset').onclick = () => {
-      setActive(axisBtns, null);
-      mirArrow.style.transform = 'none';
-      mirCoord.textContent = 'X: right | Y: up | Z: toward mirror';
-      axisExplain.innerHTML = 'Reset! Click any button above to compare a real mirror reflection with X and Y flips.';
-    };
-
-    // 2. Text Test
-    const wordInput = document.getElementById('wordInput');
-    const wordOut = document.getElementById('wordOut');
-    const txtBtns = ['txtNormal', 'txtMirror', 'txtFlipY'];
-
-    wordInput.addEventListener('input', () => {
-      wordOut.textContent = wordInput.value || 'MIRROR';
+    axIds.forEach(id => q(id).onclick = () => {
+      groupOn(axIds, id);
+      q('axMir').style.transform = axMap[id][0];
+      q('axOut').textContent = axMap[id][1];
+      q('axNote').textContent = axMap[id][2];
     });
 
-    document.getElementById('txtNormal').onclick = () => {
-      setActive(txtBtns, 'txtNormal');
-      wordOut.style.transform = 'none';
-    };
-    document.getElementById('txtMirror').onclick = () => {
-      setActive(txtBtns, 'txtMirror');
-      wordOut.style.transform = 'scaleX(-1)';
-    };
-    document.getElementById('txtFlipY').onclick = () => {
-      setActive(txtBtns, 'txtFlipY');
-      wordOut.style.transform = 'scaleY(-1)';
-    };
+    const sIds = ['sNorm', 'sMir', 'sUp'];
+    q('signIn').oninput = () => { q('signOut').textContent = q('signIn').value || 'YOYO'; };
+    q('sNorm').onclick = () => { groupOn(sIds, 'sNorm'); q('signOut').style.transform = 'none'; };
+    q('sMir').onclick = () => { groupOn(sIds, 'sMir'); q('signOut').style.transform = 'scaleX(-1)'; };
+    q('sUp').onclick = () => { groupOn(sIds, 'sUp'); q('signOut').style.transform = 'scaleY(-1)'; };
 
-    // 3. Ray Diagram Sandbox
-    const raySlider = document.getElementById('raySlider');
-    const rayReadout = document.getElementById('rayReadout');
-    const realDot = document.getElementById('realDot');
-    const realLbl = document.getElementById('realLbl');
-    const virtDot = document.getElementById('virtDot');
-    const virtLbl = document.getElementById('virtLbl');
-    const rayIn = document.getElementById('rayIn');
-    const rayOut = document.getElementById('rayOut');
-    const rayVirt = document.getElementById('rayVirt');
+    const rb = q('rayBoard'), rctx = rb.getContext('2d');
+    let pt = { x: 220, y: 120 }, drag = false;
+    function renderRays() {
+      const deg = Number(q('tilt').value);
+      q('tiltTxt').textContent = deg + '°';
+      const rad = deg * Math.PI / 180;
+      const mx = 450, my = 150, hl = 125;
+      const x1 = mx - Math.sin(rad) * hl, y1 = my - Math.cos(rad) * hl;
+      const x2 = mx + Math.sin(rad) * hl, y2 = my + Math.cos(rad) * hl;
+      const ux = x2 - x1, uy = y2 - y1, len2 = ux * ux + uy * uy;
+      const t = ((pt.x - x1) * ux + (pt.y - y1) * uy) / len2;
+      const px = x1 + t * ux, py = y1 + t * uy;
+      const ix = 2 * px - pt.x, iy = 2 * py - pt.y;
 
-    function updateRays() {
-      const y = Number(raySlider.value);
-      const eyeY = 170;
-      const bounceY = (y + eyeY) / 2;
+      rctx.clearRect(0, 0, rb.width, rb.height);
+      rctx.strokeStyle = '#1d4ed8'; rctx.lineWidth = 7;
+      rctx.beginPath(); rctx.moveTo(x1, y1); rctx.lineTo(x2, y2); rctx.stroke();
 
-      rayReadout.textContent = y + ' px';
-      realDot.setAttribute('cy', y);
-      realLbl.setAttribute('y', y - 16);
-      virtDot.setAttribute('cy', y);
-      virtLbl.setAttribute('y', y - 16);
+      [0.45, -0.45].forEach(k => {
+        const tx = mx + ux * k, ty = my + uy * k;
+        rctx.strokeStyle = '#f59e0b'; rctx.lineWidth = 2.5;
+        rctx.beginPath(); rctx.moveTo(pt.x, pt.y); rctx.lineTo(tx, ty); rctx.stroke();
+        rctx.setLineDash([6, 5]); rctx.strokeStyle = '#94a3b8';
+        rctx.beginPath(); rctx.moveTo(tx, ty); rctx.lineTo(ix, iy); rctx.stroke();
+        rctx.setLineDash([]);
+      });
 
-      rayIn.setAttribute('y1', y);
-      rayIn.setAttribute('y2', bounceY);
+      rctx.fillStyle = '#ff2a85'; rctx.strokeStyle = '#141418'; rctx.lineWidth = 2.5;
+      rctx.beginPath(); rctx.arc(pt.x, pt.y, 13, 0, Math.PI * 2); rctx.fill(); rctx.stroke();
 
-      rayOut.setAttribute('y1', bounceY);
-      rayOut.setAttribute('y2', eyeY);
+      rctx.setLineDash([4, 4]); rctx.strokeStyle = '#ff2a85';
+      rctx.beginPath(); rctx.arc(ix, iy, 13, 0, Math.PI * 2); rctx.stroke(); rctx.setLineDash([]);
 
-      rayVirt.setAttribute('y1', bounceY);
-      rayVirt.setAttribute('y2', y);
+      rctx.fillStyle = '#141418'; rctx.font = 'bold 13px sans-serif';
+      rctx.fillText('drag me', pt.x - 26, pt.y - 20);
+      rctx.fillStyle = '#475569'; rctx.fillText('image', ix - 18, iy - 20);
     }
+    const pos = e => {
+      const r = rb.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (cx - r.left) * rb.width / r.width, y: (cy - r.top) * rb.height / r.height };
+    };
+    rb.onpointerdown = e => { const p = pos(e); if (Math.hypot(p.x - pt.x, p.y - pt.y) < 36) drag = true; };
+    window.onpointermove = e => { if (!drag) return; const p = pos(e); pt.x = Math.max(35, Math.min(390, p.x)); pt.y = Math.max(30, Math.min(270, p.y)); renderRays(); };
+    window.onpointerup = () => drag = false;
+    q('tilt').oninput = renderRays;
+    q('tiltReset').onclick = () => { pt = { x: 220, y: 120 }; q('tilt').value = 0; renderRays(); };
+    renderRays();
 
-    raySlider.addEventListener('input', updateRays);
-    updateRays();
-
-    // 4. Mini Quiz
-    function checkQuiz(num, correct, btn) {
-      const box = document.getElementById('qf' + num);
-      if (correct) {
-        box.textContent = '✅ Yep! You got it.';
-        box.className = 'quiz-feedback ok';
-      } else {
-        box.textContent = '❌ Not quite — try another one!';
-        box.className = 'quiz-feedback no';
+    let streak = 0;
+    function drawClk(id, h, m, mir) {
+      const c = q(id), ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 190, 190);
+      ctx.save();
+      if (mir) { ctx.translate(190, 0); ctx.scale(-1, 1); }
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#141418'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(95, 95, 80, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      for (let i = 0; i < 12; i++) {
+        const a = i * Math.PI / 6;
+        ctx.beginPath(); ctx.moveTo(95 + Math.cos(a) * 68, 95 + Math.sin(a) * 68); ctx.lineTo(95 + Math.cos(a) * 80, 95 + Math.sin(a) * 80); ctx.stroke();
       }
-      const siblings = btn.parentElement.querySelectorAll('button');
-      siblings.forEach(s => s.classList.remove('active'));
-      btn.classList.add('active');
+      const ma = m * Math.PI / 30 - Math.PI / 2;
+      const ha = ((h % 12) + m / 60) * Math.PI / 6 - Math.PI / 2;
+      ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(95, 95); ctx.lineTo(95 + Math.cos(ha) * 46, 95 + Math.sin(ha) * 46); ctx.stroke();
+      ctx.strokeStyle = '#ff2a85'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(95, 95); ctx.lineTo(95 + Math.cos(ma) * 66, 95 + Math.sin(ma) * 66); ctx.stroke();
+      ctx.restore();
     }
+    function syncClk() {
+      const h = Number(q('hr').value), m = Number(q('mn').value);
+      q('clkTxt').textContent = `${h}:${String(m).padStart(2, '0')}`;
+      drawClk('clkA', h, m, false); drawClk('clkB', h, m, true);
+    }
+    q('hr').oninput = q('mn').oninput = () => { q('clkMsg').style.display = 'none'; syncClk(); };
+    q('clkCheck').onclick = () => {
+      const h = Number(q('hr').value), m = Number(q('mn').value);
+      const tot = 720 - ((h % 12) * 60 + m);
+      const ans = `${Math.floor(tot / 60) % 12 || 12}:${String(tot % 60).padStart(2, '0')}`;
+      const guess = q('clkGuess').value.trim();
+      const box = q('clkMsg'); box.style.display = 'block';
+      if (guess === ans) { streak++; box.textContent = `spot on (${ans}).`; }
+      else { streak = 0; box.textContent = `it reads ${ans}, not "${guess || '?'}"`; }
+      q('streak').textContent = `streak: ${streak}`;
+    };
+    syncClk();
+
+    const cb = q('cornerBoard'), cctx = cb.getContext('2d');
+    let corner = false;
+    function renderCorner() {
+      cctx.clearRect(0, 0, cb.width, cb.height);
+      cctx.strokeStyle = '#1d4ed8'; cctx.lineWidth = 7;
+      cctx.beginPath();
+      if (!corner) { cctx.moveTo(520, 24); cctx.lineTo(520, 196); }
+      else { cctx.moveTo(500, 24); cctx.lineTo(500, 138); cctx.lineTo(680, 138); }
+      cctx.stroke();
+      cctx.fillStyle = '#141418'; cctx.font = 'bold 34px sans-serif'; cctx.fillText('F→', 120, 120);
+      cctx.strokeStyle = '#f59e0b'; cctx.lineWidth = 3; cctx.beginPath(); cctx.moveTo(195, 110);
+      if (!corner) { cctx.lineTo(520, 110); cctx.lineTo(250, 180); }
+      else { cctx.lineTo(500, 95); cctx.lineTo(585, 138); cctx.lineTo(260, 188); }
+      cctx.stroke();
+      cctx.fillStyle = '#ff2a85'; cctx.font = 'bold 20px sans-serif';
+      cctx.fillText(corner ? 'back to F→' : '←Ⅎ (one bounce)', 545, 58);
+    }
+    q('c1').onclick = () => { corner = false; groupOn(['c1', 'c2'], 'c1'); renderCorner(); };
+    q('c2').onclick = () => { corner = true; groupOn(['c1', 'c2'], 'c2'); renderCorner(); };
+    renderCorner();
+
+    const sets = [
+      { items: ['A', 'ᗄ', '∀'], fake: 1, why: 'a flat mirror never flips you upside down.' },
+      { items: ['→', '←', '↑'], fake: 2, why: 'pointing at the glass reverses depth, not straight-up height.' },
+      { items: ['MOM', 'WOW', 'POOP'], fake: 2, why: 'palindromes stay readable; POOP turns into qOOq.' }
+    ];
+    let ri = 0;
+    function renderRound() {
+      const r = sets[ri];
+      q('roundLbl').textContent = `round ${ri + 1}/${sets.length}`;
+      const wrap = q('rounds'); wrap.innerHTML = '';
+      r.items.forEach((sym, idx) => {
+        const d = document.createElement('div');
+        d.className = 'pick-card';
+        d.innerHTML = `<div class="glyph">${sym}</div>`;
+        d.onclick = () => {
+          const msg = q('roundMsg'); msg.style.display = 'block';
+          if (idx === r.fake) {
+            d.classList.add('good');
+            msg.textContent = 'caught it — ' + r.why;
+            setTimeout(() => { ri = (ri + 1) % sets.length; msg.style.display = 'none'; renderRound(); }, 1100);
+          } else { d.classList.add('bad'); msg.textContent = 'that one can actually happen.'; }
+        };
+        wrap.appendChild(d);
+      });
+    }
+    renderRound();
   </script>
 </body>
 </html>
