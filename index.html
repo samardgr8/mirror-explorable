@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mirror Flip Explorable</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .box { border: 2px solid #222; border-radius: 12px; padding: 24px; text-align: center; min-height: 180px; }
+    .flip-x { transform: scaleX(-1); }
+    .flip-y { transform: scaleY(-1); }
+    .arrow { font-size: 64px; font-weight: 700; line-height: 1.1; }
+  </style>
+</head>
+<body>
+  <h1>Why mirrors flip front-to-back (not left-right)</h1>
+  <p>Drag the slider or click a mode to see how a reflection behaves.</p>
+  <button id="toggleX">Toggle Horizontal Flip</button>
+  <button id="toggleY">Toggle Vertical Flip</button>
+  <div class="stage">
+    <div class="box">
+      <div>You (Object)</div>
+      <div class="arrow">R →</div>
+    </div>
+    <div class="box">
+      <div>Mirror Image</div>
+      <div id="mirrorArrow" class="arrow">R →</div>
+    </div>
+  </div>
+  <script>
+    const mirror = document.getElementById('mirrorArrow');
+    document.getElementById('toggleX').onclick = () => mirror.classList.toggle('flip-x');
+    document.getElementById('toggleY').onclick = () => mirror.classList.toggle('flip-y');
+  </script>
+</body>
+</html>
